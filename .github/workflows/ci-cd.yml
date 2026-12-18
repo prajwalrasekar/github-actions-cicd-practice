@@ -14,11 +14,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
       - name: Print message
         run: echo "CI Pipeline Started Successfully"
 
-        - name: Create build artifact
+      - name: Create build artifact
         run: |
           mkdir build
           echo "My application build output" > build/app.txt
@@ -28,7 +27,6 @@ jobs:
         with:
           name: application-build
           path: build/
-      
 
       - name: Check repository files
         run: ls -la
@@ -39,7 +37,8 @@ jobs:
     steps:
       - name: Run test
         run: echo "Testing application"
-        - name: Download artifact
+
+      - name: Download artifact
         uses: actions/download-artifact@v4
         with:
           name: application-build
