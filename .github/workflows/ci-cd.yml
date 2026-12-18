@@ -22,9 +22,9 @@ jobs:
       - name: Check repository files
         run: ls -la
 
-        test:
-        needs: build
-        runs-on: ubuntu-latest
-        steps: 
-        -name: Run test
-        run: echo "testing application"
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps: 
+      -name: Run test
+      run: echo "testing application"
