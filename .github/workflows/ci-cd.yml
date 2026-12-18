@@ -17,6 +17,8 @@ jobs:
 
       - name: Print message
         run: echo "CI Pipeline Started Successfully"
+      - name: Simulate build failure
+        run: exit 1
 
       - name: Check repository files
         run: ls -la
