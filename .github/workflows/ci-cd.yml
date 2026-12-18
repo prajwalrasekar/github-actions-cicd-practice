@@ -1,7 +1,7 @@
 name: My First CI Pipeline
 
 on:
-  push:
+  workflow-dispatch:
     branches:
       - main
 
