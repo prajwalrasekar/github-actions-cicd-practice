@@ -1,47 +1,27 @@
-name: My First CI Pipeline
+name: AWS OIDC Authentication
 
 on:
   push:
     branches:
       - main
-  pull_request:
-    branches:
-      - main
+
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
-  build:
+  aws-authentication:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      - name: Print message
-        run: echo "CI Pipeline Started Successfully"
 
-      - name: Create build artifact
-        run: |
-          mkdir build
-          echo "My application build output" > build/app.txt
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
         with:
-          name: application-build
-          path: build/
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
 
-      - name: Check repository files
-        run: ls -la
-
-  test:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Run test
-        run: echo "Testing application"
-
-      - name: Download artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: application-build
-
-      - name: Verify artifact
-        run: cat app.txt
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
