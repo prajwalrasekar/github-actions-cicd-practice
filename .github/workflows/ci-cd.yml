@@ -1,41 +1,29 @@
 
-name: AWS OIDC Authentication
+name: AWS Authentication
 
 on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
-  id-token: write
   contents: read
 
 jobs:
   aws-authentication:
-    name: Authenticate with AWS
     runs-on: ubuntu-latest
-    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Display GitHub OIDC context
-        run: |
-          echo "Repository: $GITHUB_REPOSITORY"
-          echo "Branch: $GITHUB_REF"
-          echo "Event: $GITHUB_EVENT_NAME"
-
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ap-south-1
-          role-session-name: GitHubActionsSession
 
-      - name: Verify AWS identity
-        run: |
-          aws sts get-caller-identity
-          echo "AWS OIDC authentication successful!"
+      - name: Verify AWS authentication
+        run: aws sts get-caller-identity
