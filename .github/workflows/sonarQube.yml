@@ -20,11 +20,14 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@FULL_40_CHARACTER_SHA
         with:
           fetch-depth: 0
 
+
+          
+
       - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v9.0.0
+        uses: SonarSource/sonarqube-scan-action@FULL_40_CHARACTER_SHA
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
